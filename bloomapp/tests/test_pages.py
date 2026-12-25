@@ -36,6 +36,10 @@ def test_livez_answers_without_the_database(client, django_assert_num_queries):
     assert response.status_code == 200
 
 
+def test_livez_answers_uptime_monitors(client):
+    assert client.head(reverse('livez')).status_code == 200
+
+
 def test_healthz(client):
     response = client.get(reverse('healthz'))
     assert response.status_code == 200

@@ -11,7 +11,7 @@ from django.forms import ValidationError
 from django.http import JsonResponse
 from django.shortcuts import redirect, render
 from django.urls import reverse
-from django.views.decorators.http import require_GET, require_POST
+from django.views.decorators.http import require_POST, require_safe
 
 from bloomapp.forms import ContactForm
 from bloomapp.models import Category, NewsletterSubscriber, Product, Wishlist
@@ -122,7 +122,7 @@ def newsletter_subscribe(request):
     return JsonResponse({'ok': True, 'message': "You're already subscribed!"})
 
 
-@require_GET
+@require_safe  # uptime monitors send HEAD requests
 def livez(request):
     """Render's health check: the app is running. Never touches the database (see render.yaml)."""
     return JsonResponse({'status': 'ok'})

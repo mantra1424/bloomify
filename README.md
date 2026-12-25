@@ -129,7 +129,7 @@ bottleneck and brings a new way to fail. Here is where Petal & Stem stands on ea
 
 | # | Layer | Problem it fixes | In Petal & Stem |
 | --- | --- | --- | --- |
-| 1 | Separate database | App and DB fight for CPU and RAM | ✅ PostgreSQL runs as its own service on Render |
+| 1 | Separate database | App and DB fight for CPU and RAM | ✅ PostgreSQL runs on its own service (Neon) |
 | 2 | Load balancer + more app servers | One server maxes out or dies | ✅ Ready: app servers are stateless (sessions in the database, uploads can go to S3), so `WEB_CONCURRENCY` or more Render instances scale out |
 | 3 | Cache | The same reads hit the DB on every visit | ✅ Menu and home page cached in Redis ([`services/cache.py`](bloomapp/services/cache.py)), cleared straight away when products, categories, reviews or stock change. If Redis goes down, pages are built from the database instead |
 | 4 | CDN | Static files travel far | ✅ Ready: WhiteNoise serves hashed file names with long cache headers, so any CDN can sit in front |
@@ -241,11 +241,14 @@ with an 80% coverage floor, and Django's production security check (`check --dep
 ## Deploying to Render
 
 1. Push this repository to GitHub.
-2. In Render: **New → Blueprint**, pick the repo. `render.yaml` creates a free PostgreSQL
-   database and web service; `DJANGO_SECRET_KEY` is generated for you.
-3. Set `RAZORPAY_KEY_ID`, `RAZORPAY_SECRET_KEY` and (optionally) `RAZORPAY_WEBHOOK_SECRET`,
+2. Create a free PostgreSQL project on [Neon](https://neon.com) and copy its connection string
+   with **Connection pooling off**. (Render's own free databases expire after 30 days.)
+3. In Render: **New → Blueprint**, pick the repo. `render.yaml` creates the web service and
+   cache; `DJANGO_SECRET_KEY` is generated for you. Paste the Neon string as `DATABASE_URL`.
+4. Set `RAZORPAY_KEY_ID`, `RAZORPAY_SECRET_KEY` and (optionally) `RAZORPAY_WEBHOOK_SECRET`,
    `SENTRY_DSN`, `BLOOMIFY_EMAIL` / `BLOOMIFY_EMAIL_PASS` in the service's environment.
-4. Deploy. Health check: `/healthz/`.
+5. Deploy. Render checks `/livez/`, which doesn't query the database, so Neon can rest when
+   nobody is shopping. `/healthz/` reports the database and cache.
 
 Notes for the free tier: the instance sleeps when idle (first request takes ~1 minute), and
 uploaded images disappear on redeploy unless you configure S3-compatible storage with the

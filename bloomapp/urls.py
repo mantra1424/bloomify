@@ -7,6 +7,7 @@ from . import views
 urlpatterns = [
     # Home
     path('', views.home, name='home'),
+    path('livez/', views.livez, name='livez'),
     path('healthz/', views.healthz, name='healthz'),
     # Installable app (PWA) and Android app link
     path('manifest.webmanifest', views.manifest, name='manifest'),

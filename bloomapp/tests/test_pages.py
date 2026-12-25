@@ -30,6 +30,12 @@ def test_product_detail_and_filters(client, product):
     assert product in response.context['products']
 
 
+def test_livez_answers_without_the_database(client, django_assert_num_queries):
+    with django_assert_num_queries(0):
+        response = client.get(reverse('livez'))
+    assert response.status_code == 200
+
+
 def test_healthz(client):
     response = client.get(reverse('healthz'))
     assert response.status_code == 200

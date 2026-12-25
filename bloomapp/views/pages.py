@@ -123,6 +123,11 @@ def newsletter_subscribe(request):
 
 
 @require_GET
+def livez(request):
+    """Render's health check: the app is running. Never touches the database (see render.yaml)."""
+    return JsonResponse({'status': 'ok'})
+
+
 def healthz(request):
     """Used by Render/Docker to check the app and database are up, and which cache is in use."""
     try:

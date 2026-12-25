@@ -19,7 +19,7 @@
 .done-fact dd { margin-top: 0.2rem; color: var(--ink); }
 .done-actions { display: flex; gap: 0.75rem; flex-wrap: wrap; }
 .done-actions .btn { flex: 1 1 12rem; }
-@media (max-width: 480px) { .done-facts { grid-template-columns: 1fr; } }
+@media (max-width: 480px) { .done-facts { grid-template-columns: minmax(0, 1fr); } }
 </style>
 {% endblock %}
 

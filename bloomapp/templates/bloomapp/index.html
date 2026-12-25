@@ -79,12 +79,14 @@
 @media (max-width: 1024px) {
   .occasion-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .trust-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* Tablets: both buttons side by side, as on a laptop */
+  .hero-actions .btn { flex: 1; padding-inline: 1rem; white-space: nowrap; }
 }
 @media (max-width: 860px) {
   .bestsellers .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem 0.75rem; }
 }
 @media (max-width: 768px) {
-  .hero-grid, .custom-grid { grid-template-columns: 1fr; }
+  .hero-grid, .custom-grid { grid-template-columns: minmax(0, 1fr); }
   .hero-media { order: -1; }
   .hero-media img { aspect-ratio: 4 / 3; border-radius: var(--radius-lg); }
   .hero-note { display: none; }
@@ -100,7 +102,7 @@
   .occasion-grid::-webkit-scrollbar { display: none; }
   .occasion { flex: 0 0 7rem; scroll-snap-align: start; text-align: center; }
   .occasion-name { font-size: var(--text-sm); margin-top: 0.5rem; }
-  .how-grid { grid-template-columns: 1fr; gap: 0.75rem; }
+  .how-grid { grid-template-columns: minmax(0, 1fr); gap: 0.75rem; }
   .how-card { display: flex; gap: 1rem; padding: 1rem 1.1rem; }
   .how-card h3 { margin: 0 0 0.15rem; font-size: var(--text-base); }
   .how-card p { font-size: var(--text-sm); }

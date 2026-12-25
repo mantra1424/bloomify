@@ -71,7 +71,7 @@
 .admin-content { padding: 2rem; flex: 1; }
 
 /* ── KPI Cards ───────────────────────────────────────────────────── */
-.kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin-bottom: 2rem; }
+.kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem; margin-bottom: 2rem; }
 .kpi-card {
   background: white; border-radius: var(--radius-lg);
   padding: 1.5rem; box-shadow: var(--shadow-sm);
@@ -153,12 +153,24 @@
 
 /* ── Responsive Admin ────────────────────────────────────────────── */
 @media (max-width: 1024px) {
-  .kpi-grid { grid-template-columns: repeat(2,1fr); }
-  .charts-grid { grid-template-columns: 1fr; }
+  .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .charts-grid { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 768px) {
-  .admin-sidebar { width: 0; overflow: hidden; }
-  .admin-sidebar.open { width: 260px; position: fixed; z-index: 200; height: 100%; }
-  .kpi-grid { grid-template-columns: 1fr 1fr; }
+  .admin-sidebar { width: 0; overflow: hidden; visibility: hidden; }
+  .admin-sidebar.open {
+    width: 260px; position: fixed; z-index: 200; height: 100%; overflow-y: auto; visibility: visible;
+    box-shadow: 0 0 0 100vmax rgba(43, 30, 28, 0.45); /* dims the page behind the menu */
+  }
+  .admin-topbar { padding: 0.75rem 1rem; gap: 0.75rem; }
+  .admin-topbar-actions { gap: 0.6rem; }
+  .admin-topbar h1 { overflow-wrap: anywhere; }
   .admin-content { padding: 1rem; }
+  .admin-card-header { flex-wrap: wrap; gap: 0.5rem 1rem; padding: 1rem; }
+  .kpi-grid { gap: 0.75rem; }
+  .kpi-card { padding: 1rem; gap: 0.5rem; }
+  .kpi-value { font-size: 1.4rem; }
+  .kpi-icon { width: 36px; height: 36px; font-size: 1.1rem; }
 }
+@media (max-width: 400px) { .admin-topbar-actions .badge { display: none; } }
+@media (max-width: 600px) { .search-wrap, .search-wrap .admin-search { width: 100%; max-width: none; } }

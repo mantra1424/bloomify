@@ -13,7 +13,7 @@
 .c-val a { color: var(--accent); font-weight: 500; }
 .c-val a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .c-help { margin-top: 1rem; font-size: var(--text-sm); }
-@media (max-width: 860px) { .contact { grid-template-columns: 1fr; } }
+@media (max-width: 860px) { .contact { grid-template-columns: minmax(0, 1fr); } }
 </style>
 {% endblock %}
 

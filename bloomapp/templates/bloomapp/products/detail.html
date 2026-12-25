@@ -33,7 +33,7 @@
 .pd-stock.low { color: var(--warning); }
 .pd-stock.out { color: var(--danger); }
 
-.pd-buy { margin-top: 1.5rem; display: grid; gap: 0.75rem; }
+.pd-buy { margin-top: 1.5rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.75rem; }
 .pd-buy-row { display: flex; gap: 0.75rem; align-items: stretch; }
 .qty { display: inline-flex; align-items: center; border: 1px solid var(--line-strong); border-radius: var(--radius-full); background: var(--surface); }
 .qty button { width: 48px; height: 52px; display: inline-flex; align-items: center; justify-content: center; color: var(--ink); border-radius: var(--radius-full); }
@@ -41,7 +41,7 @@
 .qty input { width: 2.5rem; text-align: center; border: 0; background: transparent; font-weight: 600; font-size: var(--text-base); -moz-appearance: textfield; }
 .qty input::-webkit-outer-spin-button, .qty input::-webkit-inner-spin-button { -webkit-appearance: none; }
 .pd-buy-row .btn-primary { flex: 1; min-width: 0; white-space: nowrap; padding-inline: 1rem; }
-@media (max-width: 400px) { .qty button { width: var(--tap); } .qty input { width: 2.25rem; } }
+
 .pd-wish { width: 52px; height: 52px; padding: 0; border-radius: var(--radius-full); border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); display: inline-flex; align-items: center; justify-content: center; }
 .pd-wish:hover, .pd-wish[aria-pressed="true"] { color: var(--accent); border-color: var(--accent); }
 .pd-wish[aria-pressed="true"] .icon path { fill: currentColor; }
@@ -89,7 +89,18 @@
 /* Phone: sticky buy bar */
 .buy-bar { display: none; }
 @media (max-width: 860px) {
-  .pd-grid, .reviews { grid-template-columns: 1fr; }
+  .reviews { grid-template-columns: minmax(0, 1fr); }
+  .qty button { width: var(--tap); }
+  .qty input { width: 2.25rem; }
+}
+/* Smallest phones: "Add to cart" gets its own row */
+@media (max-width: 350px) {
+  .pd-buy-row { flex-wrap: wrap; justify-content: space-between; }
+  .pd-buy-row .btn-primary { flex: 1 1 100%; order: 3; }
+}
+/* Tablets keep photo and details side by side, like a laptop; phones stack them. */
+@media (max-width: 740px) {
+  .pd-grid { grid-template-columns: minmax(0, 1fr); }
   .pd-info { position: static; }
   .gallery-main { border-radius: var(--radius-lg); }
   .gallery-main img { aspect-ratio: 1; }
@@ -103,10 +114,10 @@
     transition: transform 0.2s ease;
   }
   .buy-bar.hidden-bar { transform: translateY(110%); }
-  .buy-bar .bb-price { line-height: 1.2; }
+  .buy-bar .bb-price { line-height: 1.2; flex: 1; min-width: 0; }
   .buy-bar .bb-price strong { display: block; font-size: var(--text-lg); color: var(--ink); }
-  .buy-bar .bb-price span { font-size: var(--text-xs); color: var(--muted); }
-  .buy-bar .btn { flex: 1; }
+  .buy-bar .bb-price span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--text-xs); color: var(--muted); }
+  .buy-bar .btn { flex: 1; white-space: nowrap; }
   .has-buy-bar main { padding-bottom: 5rem; }
   .has-buy-bar .back-to-top { bottom: 5.5rem; }
 }

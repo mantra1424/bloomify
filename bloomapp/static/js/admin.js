@@ -8,9 +8,17 @@ document.addEventListener('DOMContentLoaded', () => {
   const sidebarToggle = document.getElementById('sidebar-toggle');
   const adminSidebar  = document.querySelector('.admin-sidebar');
   if (sidebarToggle && adminSidebar) {
-    sidebarToggle.addEventListener('click', () => {
-      adminSidebar.classList.toggle('open');
+    const setOpen = open => {
+      adminSidebar.classList.toggle('open', open);
+      sidebarToggle.setAttribute('aria-expanded', String(open));
+    };
+    sidebarToggle.addEventListener('click', e => {
+      e.stopPropagation();
+      setOpen(!adminSidebar.classList.contains('open'));
     });
+    // On phones the open menu covers its button, so a tap outside or Escape closes it.
+    document.addEventListener('click', e => { if (!adminSidebar.contains(e.target)) setOpen(false); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') setOpen(false); });
   }
 
   /* ─── Admin search filter ───────────── */

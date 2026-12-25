@@ -165,7 +165,7 @@ a.link:hover { color: var(--accent-hover); text-decoration: underline; }
 /* Section header: title left, optional link right */
 .section-head {
   display: flex; align-items: flex-end; justify-content: space-between;
-  gap: 1rem 2rem; flex-wrap: wrap; margin-bottom: 1.75rem;
+  gap: 0.25rem 1rem; flex-wrap: wrap; margin-bottom: 1.75rem;
 }
 .section-head p { margin-top: 0.35rem; }
 /* Older centred header used by pages not yet redesigned */
@@ -311,7 +311,11 @@ a.link:hover { color: var(--accent-hover); text-decoration: underline; }
   border-top: 1px solid var(--line);
   padding: 0.5rem var(--gutter) 1rem;
   background: var(--bg);
+  /* Taller than a phone screen: scroll inside it, below the header and pincode bar. */
+  max-height: calc(100vh - 9.25rem); max-height: calc(100dvh - 9.25rem);
+  overflow-y: auto; overscroll-behavior: contain;
 }
+.mobile-menu > * { flex-shrink: 0; }
 .mobile-menu.open { display: flex; }
 .mobile-menu a, .mobile-menu button {
   display: flex; align-items: center; justify-content: space-between;
@@ -448,7 +452,13 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); }
 }
 .card-add:hover { background: var(--ink); color: #fff; }
 .card-add:disabled { border-color: var(--line-strong); color: var(--muted); background: var(--gray-50); cursor: not-allowed; }
-.product-card.has-add .product-card-name { padding-right: 5.5rem; }
+/* The price row sits at the bottom of the card and always leaves room for the button. */
+.product-card.has-add { display: flex; flex-direction: column; }
+.product-card.has-add .product-card-link { flex: 1; display: flex; flex-direction: column; }
+.product-card.has-add .product-card-body { flex: 1; display: flex; flex-direction: column; }
+.product-card.has-add .product-card-price {
+  margin: auto 0 0; min-height: var(--tap); padding-right: 6rem; align-content: center;
+}
 .wl-btn {
   position: absolute; top: 0.6rem; right: 0.6rem; z-index: 4;
   width: var(--tap); height: var(--tap); border-radius: var(--radius-full);
@@ -644,7 +654,11 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); }
 }
 @media (max-width: 1024px) {
   .grid-4, .product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* One line at every width: the city list only fits on laptops. */
+  .announce-long { display: none; }
+  .announce-short { display: inline; }
+  .btn-sm { min-height: var(--tap); } /* comfortable to tap */
   .nav-links, .nav-search, .pin-chip { display: none; }
   .hamburger { display: inline-flex; }
   .pin-bar { display: flex; }
@@ -654,16 +668,14 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); }
   .pin-panel { top: 100%; }
 }
 @media (max-width: 768px) {
-  .grid-3, .grid-2 { grid-template-columns: 1fr; }
+  .grid-3, .grid-2 { grid-template-columns: minmax(0, 1fr); }
   .grid-4, .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem 0.75rem; }
-  .form-row { grid-template-columns: 1fr; }
-  .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
-  .announce-long { display: none; }
-  .announce-short { display: inline; }
+  .form-row { grid-template-columns: minmax(0, 1fr); }
+  .footer-grid { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
   .nav-account-desktop { display: none; }
   /* Compact card on phones: "+" button over the photo */
   .product-card-name { font-size: var(--text-base); }
-  .product-card.has-add .product-card-name { padding-right: 0; }
+  .product-card.has-add .product-card-price { min-height: 0; padding-right: 0; align-content: start; }
   .card-add {
     top: 0.5rem; right: 0.5rem; bottom: auto;
     width: var(--tap); padding: 0; justify-content: center;
@@ -672,3 +684,8 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); }
   .card-add .card-add-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   .product-card.has-add .wl-btn { display: none; } /* phones: one action per card; wishlist lives on the product page */
 }
+
+/* Smallest laptops: tighter header so the cart icon stays on screen */
+@media (min-width: 1025px) and (max-width: 1120px) { .nav-inner { gap: 0.75rem; } }
+/* Smallest phones: keep the announcement on one line */
+@media (max-width: 350px) { .announce { font-size: var(--text-xs); } }

@@ -43,14 +43,14 @@
 .form-section h3 { font-family: var(--font-body); font-size: var(--text-base); font-weight: 600; margin-bottom: 0.75rem; }
 
 @media (max-width: 860px) {
-  .acct { grid-template-columns: 1fr; gap: 1.25rem; }
+  .acct { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
   .acct-nav { position: static; }
   .acct-nav ul { flex-direction: row; overflow-x: auto; gap: 0.35rem; padding-bottom: 0.25rem; }
   .acct-nav li { flex: none; }
   .acct-nav a, .acct-nav button { border: 1px solid var(--line); border-radius: var(--radius-full); padding: 0 1rem; white-space: nowrap; }
 }
 @media (max-width: 520px) {
-  .order-row { grid-template-columns: 1fr; }
+  .order-row { grid-template-columns: minmax(0, 1fr); }
   .order-side { text-align: left; align-items: flex-start; flex-direction: row; justify-content: space-between; }
 }
 </style>

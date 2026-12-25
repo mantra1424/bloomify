@@ -22,7 +22,7 @@
 .qa th, .qa td { text-align: left; padding: 0.45rem 0.5rem 0.45rem 0; border-bottom: 1px solid var(--line); }
 .qa th { color: var(--muted); font-weight: 600; }
 .faq-more { margin-top: 2.5rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; }
-@media (max-width: 860px) { .faq { grid-template-columns: 1fr; gap: 1rem; } .faq-toc { position: static; } .faq-toc ul { display: flex; flex-wrap: wrap; gap: 0.35rem; } .faq-toc a { border: 1px solid var(--line); border-radius: var(--radius-full); padding: 0 1rem; } }
+@media (max-width: 860px) { .faq { grid-template-columns: minmax(0, 1fr); gap: 1rem; } .faq-toc { position: static; } .faq-toc ul { display: flex; flex-wrap: wrap; gap: 0.35rem; } .faq-toc a { border: 1px solid var(--line); border-radius: var(--radius-full); padding: 0 1rem; } }
 </style>
 {% endblock %}
 
